@@ -69,7 +69,9 @@ def print_installation_instructions():
             print("  3. Run: choco install ffmpeg")
             print()
             
-        print("Option 3: Manual Installation")
+        # Manual installation option number depends on winget availability
+        option_number = "3" if winget_available else "2"
+        print(f"Option {option_number}: Manual Installation")
         print("  1. Download FFmpeg from:")
         print("     https://www.gyan.dev/ffmpeg/builds/")
         print("     (Download the 'ffmpeg-release-essentials.zip' file)")

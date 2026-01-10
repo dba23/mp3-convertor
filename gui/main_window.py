@@ -4,14 +4,14 @@ Main GUI window for MP4 to MP3 converter.
 import os
 from pathlib import Path
 from typing import Optional
-from PyQt6.QtWidgets import (
+from PyQt5.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QPushButton, QFileDialog, QLabel, QProgressBar,
     QListWidget, QListWidgetItem, QMessageBox, QComboBox,
     QGroupBox, QLineEdit
 )
-from PyQt6.QtCore import Qt, QThread, pyqtSignal
-from PyQt6.QtGui import QFont
+from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from PyQt5.QtGui import QFont
 from converter.queue_manager import QueueManager, ConversionTask, ConversionStatus
 
 
@@ -65,7 +65,7 @@ class MainWindow(QMainWindow):
         title_font.setPointSize(18)
         title_font.setBold(True)
         title.setFont(title_font)
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title.setAlignment(Qt.AlignCenter)
         main_layout.addWidget(title)
         
         # File selection section
@@ -264,10 +264,10 @@ class MainWindow(QMainWindow):
             self,
             "Clear All",
             "Are you sure you want to clear all tasks?",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+            QMessageBox.Yes | QMessageBox.No
         )
         
-        if reply == QMessageBox.StandardButton.Yes:
+        if reply == QMessageBox.Yes:
             self.queue_manager.clear_all()
             self.update_queue_display()
             self.update_overall_progress()
