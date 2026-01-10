@@ -91,7 +91,7 @@ def monkeypatch_for_cert(tmpdir):
     A monkeypatch is the easiest way to achieve this, without messing too much with
     the rest of pip's internals.
     """
-    from pip._internal.commands.install import InstallCommand
+    from pip._internal.commands.install import InstallCommand  # pyright: ignore[reportMissingImports]
 
     # We want to be using the internal certificates.
     cert_path = os.path.join(tmpdir, "cacert.pem")
@@ -114,7 +114,7 @@ def bootstrap(tmpdir):
 
     # Execute the included pip and use it to install the latest pip and
     # any user-requested packages from PyPI.
-    from pip._internal.cli.main import main as pip_entry_point
+    from pip._internal.cli.main import main as pip_entry_point  # pyright: ignore[reportMissingImports]
     args = determine_pip_install_arguments()
     sys.exit(pip_entry_point(args))
 

@@ -4,7 +4,7 @@ MP4 to MP3 Converter - Main Entry Point
 import sys
 import subprocess
 
-from PyQt5.QtWidgets import QApplication, QMessageBox
+from PyQt5.QtWidgets import QApplication, QMessageBox  
 from gui.main_window import MainWindow
 from converter.ffmpeg_converter import FFmpegConverter
 
