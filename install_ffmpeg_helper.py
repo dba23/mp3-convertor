@@ -19,6 +19,19 @@ def check_ffmpeg():
     except (subprocess.CalledProcessError, FileNotFoundError):
         return False, None
 
+def check_winget():
+    """Check if winget is available on the system."""
+    try:
+        result = subprocess.run(
+            ['winget', '--version'],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True
+        )
+        return True
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return False
+
 def print_installation_instructions():
     """Print installation instructions based on the operating system."""
     system = platform.system()
@@ -30,12 +43,33 @@ def print_installation_instructions():
     if system == "Windows":
         print("For Windows:")
         print("-" * 60)
-        print("Option 1: Using Chocolatey (Recommended)")
-        print("  1. Install Chocolatey from https://chocolatey.org/install")
-        print("  2. Open PowerShell as Administrator")
-        print("  3. Run: choco install ffmpeg")
-        print()
-        print("Option 2: Manual Installation")
+        
+        # Check if winget is available
+        winget_available = check_winget()
+        
+        if winget_available:
+            print("Option 1: Using winget (Recommended if available)")
+            print("  1. Open PowerShell or Command Prompt")
+            print("  2. Run: winget install ffmpeg")
+            print("  3. Restart your terminal after installation")
+            print()
+            print("Option 2: Using Chocolatey")
+            print("  1. Install Chocolatey from https://chocolatey.org/install")
+            print("  2. Open PowerShell as Administrator")
+            print("  3. Run: choco install ffmpeg")
+            print()
+        else:
+            print("Note: winget is not available on your system.")
+            print("      Install winget from Microsoft Store if you have Windows 10/11, or")
+            print("      use one of the options below.\n")
+            
+            print("Option 1: Using Chocolatey (Recommended)")
+            print("  1. Install Chocolatey from https://chocolatey.org/install")
+            print("  2. Open PowerShell as Administrator")
+            print("  3. Run: choco install ffmpeg")
+            print()
+            
+        print("Option 3: Manual Installation")
         print("  1. Download FFmpeg from:")
         print("     https://www.gyan.dev/ffmpeg/builds/")
         print("     (Download the 'ffmpeg-release-essentials.zip' file)")
@@ -49,10 +83,14 @@ def print_installation_instructions():
         print("     f. Click 'OK' on all dialogs")
         print("  4. Restart your terminal/command prompt")
         print("  5. Verify by running: ffmpeg -version")
-        print()
-        print("Option 3: Using winget (Windows 10/11)")
-        print("  1. Open PowerShell or Command Prompt")
-        print("  2. Run: winget install ffmpeg")
+        
+        if not winget_available:
+            print()
+            print("To enable winget (optional):")
+            print("  1. Open Microsoft Store")
+            print("  2. Search for 'App Installer'")
+            print("  3. Update or install it (winget is included)")
+            print("  4. Restart your terminal and try: winget install ffmpeg")
         
     elif system == "Darwin":  # macOS
         print("For macOS:")
